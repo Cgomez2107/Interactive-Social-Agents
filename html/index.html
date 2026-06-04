@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brúji – Tu Guía Vocacional</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+
+    <!-- EMOTION FLASH OVERLAY -->
+    <div class="emotion-flash" id="emoFlash"></div>
+
+    <!-- =============================
+     PANTALLA DE BIENVENIDA
+============================== -->
+    <div id="welcome-screen">
+        <div class="welcome-card">
+            <!-- SVG Avatar pequeño -->
+            <svg class="welcome-avatar" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="42" fill="#5b6ef5" />
+                <circle cx="50" cy="50" r="34" fill="#eef0ff" stroke="#5b6ef5" stroke-width="3" />
+                <!-- Aguja norte -->
+                <polygon points="50,18 54,50 50,46 46,50" fill="#ff8c42" />
+                <!-- Aguja sur -->
+                <polygon points="50,82 54,50 50,54 46,50" fill="#5b6ef5" />
+                <!-- Centro -->
+                <circle cx="50" cy="50" r="5" fill="white" stroke="#5b6ef5" stroke-width="2" />
+                <!-- Ojos -->
+                <ellipse cx="38" cy="42" rx="4" ry="4.5" fill="#5b6ef5" />
+                <ellipse cx="62" cy="42" rx="4" ry="4.5" fill="#5b6ef5" />
+                <circle cx="39" cy="41" r="1.5" fill="white" />
+                <circle cx="63" cy="41" r="1.5" fill="white" />
+                <!-- Sonrisa -->
+                <path d="M 40 56 Q 50 65 60 56" stroke="#5b6ef5" stroke-width="2.5" fill="none"
+                    stroke-linecap="round" />
+            </svg>
+
+            <h1>¡Hola! Soy Brúji 🧭</h1>
+            <p class="tagline">Tu guía de orientación vocacional</p>
+
+            <div class="disclaimer-box">
+                <div class="disclaimer-title">⚠️ Importante leer antes de continuar</div>
+                <p>
+                    <strong>Soy un agente de inteligencia artificial</strong>, no un psicólogo, docente ni
+                    orientador profesional humano. Estoy aquí para explorar contigo tus intereses y fortalezas,
+                    pero mis sugerencias son orientativas y no reemplazan la orientación de un profesional.
+                    <br><br>
+                    Tu información se usa únicamente durante esta sesión para personalizar la conversación.
+                    No almaceno datos en ningún servidor externo.
+                </p>
+            </div>
+
+            <div class="name-input-wrap">
+                <label>¿Cómo te llamas? 👤</label>
+                <input type="text" id="userName" placeholder="Escribe tu nombre aquí..." maxlength="30">
+            </div>
+
+            <button class="btn-start" onclick="startApp()">
+                🚀 ¡Vamos a explorar mi futuro!
+            </button>
+        </div>
+    </div>
+
+    <!-- =============================
+     APP PRINCIPAL
+============================== -->
+    <div id="app">
+
+        <!-- HEADER -->
+        <div class="app-header">
+            <svg class="header-avatar" id="headerAvatar" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"
+                onclick="triggerAvatarClick()" title="¡Toca aquí para saludarme!">
+                <circle cx="50" cy="50" r="42" fill="var(--emo-neutral)" id="avatarBg" />
+                <circle cx="50" cy="50" r="34" fill="#eef0ff" stroke="var(--emo-neutral)" stroke-width="3"
+                    id="avatarRing" />
+                <polygon points="50,18 54,50 50,46 46,50" fill="#ff8c42" id="needleN" />
+                <polygon points="50,82 54,50 50,54 46,50" fill="var(--emo-neutral)" id="needleS" />
+                <circle cx="50" cy="50" r="5" fill="white" stroke="var(--emo-neutral)" stroke-width="2" />
+                <g id="avatarFace">
+                    <ellipse cx="38" cy="42" rx="4" ry="4.5" fill="var(--emo-neutral)" id="eyeL" />
+                    <ellipse cx="62" cy="42" rx="4" ry="4.5" fill="var(--emo-neutral)" id="eyeR" />
+                    <circle cx="39" cy="41" r="1.5" fill="white" />
+                    <circle cx="63" cy="41" r="1.5" fill="white" />
+                    <path d="M 40 56 Q 50 65 60 56" stroke="var(--emo-neutral)" stroke-width="2.5" fill="none"
+                        stroke-linecap="round" id="mouth" />
+                </g>
+            </svg>
+
+            <div class="header-info">
+                <h2>Brúji</h2>
+                <div class="status">
+                    <span class="status-dot"></span>
+                    <span id="statusText">Listo para explorar contigo</span>
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <div class="a11y-bar">
+                    <button class="a11y-btn" id="ttsToggle" onclick="toggleTTS()" title="Activar/pausar voz">🔊
+                        Voz</button>
+                    <button class="a11y-btn" id="fontToggle" onclick="toggleFont()" title="Aumentar fuente">🔤
+                        A+</button>
+                    <button class="a11y-btn" id="contrastToggle" onclick="toggleContrast()"
+                        title="Alto contraste">🌓</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="chat-layout">
+
+            <!-- CHAT -->
+            <div class="chat-container">
+
+                <!-- TTS INDICATOR -->
+                <div class="tts-bar" id="ttsBar">
+                    <div class="tts-wave">
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    Brúji está hablando...
+                    <button class="tts-stop" onclick="stopTTS()">⏹ Parar</button>
+                </div>
+
+                <!-- MESSAGES -->
+                <div class="messages-area" id="messagesArea"></div>
+
+                <!-- QUICK REPLIES -->
+                <div class="quick-replies" id="quickReplies"></div>
+
+                <!-- INPUT -->
+                <div class="input-area">
+                    <button class="voice-btn" id="voiceBtn" onclick="toggleVoiceInput()"
+                        title="Hablar con Brúji">🎤</button>
+                    <textarea class="msg-input" id="msgInput" placeholder="Escríbele algo a Brúji..." rows="1"
+                        onkeydown="handleKeyDown(event)" oninput="autoResize(this)"></textarea>
+                    <button class="send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
+                </div>
+            </div>
+
+            <!-- SIDEBAR -->
+            <div class="sidebar">
+
+                <!-- AVATAR BIG -->
+                <div class="avatar-card">
+                    <svg class="avatar-big" id="sidebarAvatar" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"
+                        onclick="triggerAvatarClick()">
+                        <circle cx="50" cy="50" r="42" fill="var(--emo-neutral)" id="sAvatarBg" />
+                        <circle cx="50" cy="50" r="34" fill="#eef0ff" stroke="var(--emo-neutral)" stroke-width="3" />
+                        <polygon points="50,18 54,50 50,46 46,50" fill="#ff8c42" />
+                        <polygon points="50,82 54,50 50,54 46,50" fill="var(--emo-neutral)" id="sNeedleS" />
+                        <circle cx="50" cy="50" r="5" fill="white" stroke="var(--emo-neutral)" stroke-width="2" />
+                        <g id="sAvatarFace">
+                            <ellipse cx="38" cy="42" rx="4" ry="4.5" fill="var(--emo-neutral)" id="sEyeL" />
+                            <ellipse cx="62" cy="42" rx="4" ry="4.5" fill="var(--emo-neutral)" id="sEyeR" />
+                            <circle cx="39" cy="41" r="1.5" fill="white" />
+                            <circle cx="63" cy="41" r="1.5" fill="white" />
+                            <path d="M 40 56 Q 50 65 60 56" stroke="var(--emo-neutral)" stroke-width="2.5" fill="none"
+                                stroke-linecap="round" id="sMouth" />
+                        </g>
+                    </svg>
+
+                    <div class="emotion-label">Estado emocional</div>
+                    <div class="emotion-name" id="emotionName">Neutral 😊</div>
+                    <div class="emotion-dots">
+                        <div class="emotion-dot active" data-emo="neutral" onclick="setEmotion('neutral')"
+                            title="Neutral"></div>
+                        <div class="emotion-dot" data-emo="happy" onclick="setEmotion('happy')" title="Alegre"></div>
+                        <div class="emotion-dot" data-emo="thinking" onclick="setEmotion('thinking')" title="Pensativo">
+                        </div>
+                        <div class="emotion-dot" data-emo="surprised" onclick="setEmotion('surprised')"
+                            title="Sorprendido"></div>
+                    </div>
+                </div>
+
+                <!-- INTERESES DETECTADOS -->
+                <div class="progress-card">
+                    <h3>🎯 Tus intereses</h3>
+                    <div id="interestsList">
+                        <p style="font-size:0.8rem; color:var(--text-muted);">Aún no hemos detectado intereses. ¡Empieza
+                            a hablar con Brúji!</p>
+                    </div>
+                </div>
+
+                <!-- API CONFIG -->
+                <div class="api-panel">
+                    <h3>⚙️ Configuración</h3>
+                    <label>Proveedor LLM</label>
+                    <select id="llmProvider">
+                        <option value="groq">Groq (recomendado)</option>
+                        <option value="gemini">Gemini</option>
+                    </select>
+                    <label>API Key</label>
+                    <input type="password" id="apiKeyInput" placeholder="Ingresa tu API Key...">
+                </div>
+
+                <!-- TIP -->
+                <div class="tip-card">
+                    <h3>💡 ¿Sabías que...?</h3>
+                    <p id="tipText">La orientación vocacional no es elegir una carrera, ¡es descubrirte a ti mismo!</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/script.js"></script>
+
+</body>
+
+</html>
